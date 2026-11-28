@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对话轨迹 · 第五章作业</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="location">第五章作业 <span aria-hidden="true">/</span> <strong>对话轨迹</strong></div>
+    <label>示例 <select id="sample"></select></label>
+  </header>
+  <main>
+    <p id="empty" hidden>未找到示例，请确认 data.js 与本页在同一目录。</p>
+    <div id="workspace" hidden>
+      <section class="overview">
+        <div><time id="date"></time><h1 id="title"></h1><p id="question"></p></div>
+        <dl class="metrics">
+          <div><dt>总时长</dt><dd id="elapsed"></dd></div>
+          <div><dt>执行轮次</dt><dd id="turn-count"></dd></div>
+          <div><dt>调用次数</dt><dd id="call-count"></dd></div>
+        </dl>
+      </section>
+      <div class="inspector">
+        <section class="timeline">
+          <header class="section-head"><h2>调用时间线</h2><div class="legend"><span>模型</span><span>工具</span></div></header>
+          <div class="scroll" tabindex="0" aria-label="调用时间线，可横向滚动"><div id="waterfall"></div></div>
+          <details class="notes">
+            <summary>最终回答与数据说明</summary>
+            <h3>最终回答</h3><pre id="answer"></pre>
+            <h3>数据来源</h3><p id="source"></p>
+            <p>时间按 UTC+08:00 显示。并行调用共用时间轴，缺少结束记录时只标出起点。</p>
+          </details>
+        </section>
+        <aside class="detail" aria-live="polite">
+          <header class="section-head"><h2>调用详情</h2><span id="detail-position"></span></header>
+          <div class="detail-body"><h3 id="detail-name"></h3><p id="detail-time"></p><p id="detail-summary"></p>
+            <h4>输入</h4><pre id="detail-input"></pre>
+            <h4>输出</h4><pre id="detail-output"></pre>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
